@@ -1,7 +1,6 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using WebApplication4.Data;
+﻿using Microsoft.AspNetCore.Mvc;
 using WebApplication4.Models;
+using WebApplication4.Data;
 
 namespace WebApplication4.Controllers
 {
@@ -16,20 +15,24 @@ namespace WebApplication4.Controllers
             _context = context;
         }
 
-        // GET: api/contributor
+        // GET: api/Contributor
         [HttpGet]
         public IActionResult GetAll()
         {
-            return Ok(_context.Contributors.ToList());
+            var contributors = _context.Contributors.ToList();
+            return Ok(contributors);
         }
 
-        // POST: api/contributor
+        // POST: api/Contributor
         [HttpPost]
-        [Authorize(Roles = "Admin")]
-        public IActionResult Create(Contributor contributor)
+        public IActionResult Create([FromBody] Contributor contributor)
         {
+            if (contributor == null)
+                return BadRequest();
+
             _context.Contributors.Add(contributor);
             _context.SaveChanges();
+
             return Ok(contributor);
         }
     }
